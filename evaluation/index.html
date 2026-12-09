@@ -469,7 +469,7 @@ window.Quarto = {
   </ul>
 </li>
   <li><a href="#sec-outcome-utility" id="toc-sec-outcome-utility" class="nav-link" data-scroll-target="#sec-outcome-utility">Outcome-specific utility</a></li>
-  <li><a href="#statistical-disclosure-control" id="toc-statistical-disclosure-control" class="nav-link" data-scroll-target="#statistical-disclosure-control">Statistical disclosure control</a></li>
+  <li><a href="#sec-eval-sdc" id="toc-sec-eval-sdc" class="nav-link" data-scroll-target="#sec-eval-sdc">Statistical disclosure control</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/lmu-osc/synthetic-data-tutorial/edit/main/evaluation/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/lmu-osc/synthetic-data-tutorial/blob/main/evaluation/index.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/lmu-osc/synthetic-data-tutorial/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -699,7 +699,7 @@ Comparing percentages observed with synthetic</code></pre>
 </div>
 </div>
 <hr>
-<p>Now that we investigated fit-for-purpose utility, we must decide whether the synthetic data is of sufficient quality. By now, you probably suspect that this depends on the use-case at hand. You have seen that some measures of utility indicate substantial problems with the synthetic data, in the sense that certain aspects of the distribution of the data are poorly modelled. At the same time, this is not to say that the synthetic data is useless, there is already quite some information in the synthetic data and there is quite a lot that we can do with it already. We will come back to this in the <a href="@sec-outcome-utility">section on outcome-specific utility measures</a>. We decide that we attempt to further improve the utility of the synthetic data.</p>
+<p>Now that we investigated fit-for-purpose utility, we must decide whether the synthetic data is of sufficient quality. By now, you probably suspect that this depends on the use-case at hand. You have seen that some measures of utility indicate substantial problems with the synthetic data, in the sense that certain aspects of the distribution of the data are poorly modelled. At the same time, this is not to say that the synthetic data is useless, there is already quite some information in the synthetic data and there is quite a lot that we can do with it already. We will come back to this in the <a href="#sec-outcome-utility">section on outcome-specific utility measures</a>. We decide that we attempt to further improve the utility of the synthetic data.</p>
 </section><section id="further-synthesis-improvements" class="level2"><h2 class="anchored" data-anchor-id="further-synthesis-improvements">Further synthesis improvements</h2>
 <p>To improve the utility of the synthetic data, we use regression trees for the continuous variables (the <code>"cart"</code> model in <code>synthpop</code>), which is a non-parametric method that is better able to capture non-linear relationships between variables. In short, <code>cart</code> repetitively splits the predictor space according to which predictor is best able to predict the outcome, leading to so-called <em>leaves</em> in which subsets of the outcome with relatively similar values are collected <span class="citation" data-cites="islr">(see, e.g., Section 8.1.1 in <a href="#ref-islr" role="doc-biblioref">James et al. 2023</a>)</span>. Synthetic data is then obtained by splitting the predictors of the synthetic cases according to the learned splits, after which values are sampled from the leaves. Because this approach recycles observed data, we add some smoothing, so that the observed values are not exactly reproduced in the synthetic data. This smoothing is often essential from a privacy-perspective, because it makes sure that synthetic values are not exactly equal to the observed data values.</p>
 <hr>
@@ -939,7 +939,7 @@ Kernel Information:
   Kernel type: Gaussian with L2 norm distances
   Number of kernels: 200
 
-Optimal sigma: 1.311229
+Optimal sigma: 1.31124
 Optimal lambda: 0.001
 Optimal kernel weights: num [1:200] -0.1334 -1.0947 0.0837 -0.2269 -1.5696 ...
  
@@ -956,7 +956,7 @@ Kernel Information:
   Kernel type: Gaussian with L2 norm distances
   Number of kernels: 200
 
-Optimal sigma: 4.58913
+Optimal sigma: 4.589132
 Optimal lambda: 0.6951928
 Optimal kernel weights: num [1:200] 0.00384 0.00849 0.01045 0.00866 0.00872 ...
  
@@ -1241,7 +1241,7 @@ Confidence interval plot:</code></pre>
 </div>
 </div>
 </div>
-<hr></section><section id="statistical-disclosure-control" class="level2"><h2 class="anchored" data-anchor-id="statistical-disclosure-control">Statistical disclosure control</h2>
+<hr></section><section id="sec-eval-sdc" class="level2"><h2 class="anchored" data-anchor-id="sec-eval-sdc">Statistical disclosure control</h2>
 <hr>
 <p>Synthetic data can provide a relatively safe framework for sharing data. However, some risks will remain present, and it is important to evaluate these risks. For example, it can be the case that the synthesis models were so complex that the synthetic records are very similar or even identical to the original records, which can lead to privacy breaches.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -2240,7 +2240,7 @@ Volker, Thom Benjamin, Peter-Paul de Wolf, and Erik-Jan van Kesteren. 2024. <em>
 <span id="cb50-161"><a href="#cb50-161" aria-hidden="true" tabindex="-1"></a>By now, you probably suspect that this depends on the use-case at hand.</span>
 <span id="cb50-162"><a href="#cb50-162" aria-hidden="true" tabindex="-1"></a>You have seen that some measures of utility indicate substantial problems with the synthetic data, in the sense that certain aspects of the distribution of the data are poorly modelled. </span>
 <span id="cb50-163"><a href="#cb50-163" aria-hidden="true" tabindex="-1"></a>At the same time, this is not to say that the synthetic data is useless, there is already quite some information in the synthetic data and there is quite a lot that we can do with it already. </span>
-<span id="cb50-164"><a href="#cb50-164" aria-hidden="true" tabindex="-1"></a>We will come back to this in the <span class="co">[</span><span class="ot">section on outcome-specific utility measures</span><span class="co">](@sec-outcome-utility)</span>.</span>
+<span id="cb50-164"><a href="#cb50-164" aria-hidden="true" tabindex="-1"></a>We will come back to this in the <span class="co">[</span><span class="ot">section on outcome-specific utility measures</span><span class="co">](#sec-outcome-utility)</span>.</span>
 <span id="cb50-165"><a href="#cb50-165" aria-hidden="true" tabindex="-1"></a>We decide that we attempt to further improve the utility of the synthetic data.</span>
 <span id="cb50-166"><a href="#cb50-166" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb50-167"><a href="#cb50-167" aria-hidden="true" tabindex="-1"></a><span class="fu">## Further synthesis improvements</span></span>
@@ -2591,7 +2591,7 @@ Volker, Thom Benjamin, Peter-Paul de Wolf, and Erik-Jan van Kesteren. 2024. <em>
 <span id="cb50-532"><a href="#cb50-532" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb50-533"><a href="#cb50-533" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb50-534"><a href="#cb50-534" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb50-535"><a href="#cb50-535" aria-hidden="true" tabindex="-1"></a><span class="fu">## Statistical disclosure control</span></span>
+<span id="cb50-535"><a href="#cb50-535" aria-hidden="true" tabindex="-1"></a><span class="fu">## Statistical disclosure control {#sec-eval-sdc}</span></span>
 <span id="cb50-536"><a href="#cb50-536" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb50-537"><a href="#cb50-537" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb50-538"><a href="#cb50-538" aria-hidden="true" tabindex="-1"></a></span>
