@@ -153,7 +153,7 @@ Now that we investigated fit-for-purpose utility, we must decide whether the syn
 By now, you probably suspect that this depends on the use-case at hand.
 You have seen that some measures of utility indicate substantial problems with the synthetic data, in the sense that certain aspects of the distribution of the data are poorly modelled. 
 At the same time, this is not to say that the synthetic data is useless, there is already quite some information in the synthetic data and there is quite a lot that we can do with it already. 
-We will come back to this in the [section on outcome-specific utility measures](@sec-outcome-utility).
+We will come back to this in the [section on outcome-specific utility measures](#sec-outcome-utility).
 We decide that we attempt to further improve the utility of the synthetic data.
 
 ## Further synthesis improvements
@@ -504,7 +504,7 @@ So, in these scenarios, the `syn_cart` data really shows much higher utility in 
 
 ---
 
-## Statistical disclosure control
+## Statistical disclosure control {#sec-eval-sdc}
 
 ---
 

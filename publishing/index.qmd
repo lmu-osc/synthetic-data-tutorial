@@ -17,7 +17,7 @@ Highly flexible models may effectively reproduce the original dataset, resulting
 
 
 When there is uncertainty about potentially remaining privacy risks, it is useful to **reflect on the sensitivity of the data and possible preprocessing steps**, such as removing extreme outliers or collapsing very rare categories. 
-For particularly sensitive datasets, **differentially private synthesis methods may be appropriate** ([see the section on statistical disclosure control](evaluation/)). 
+For particularly sensitive datasets, **differentially private synthesis methods may be appropriate** ([see the section on statistical disclosure control](../evaluation/index.qmd#sec-eval-sdc)). 
 It is also recommended to **apply the statistical disclosure control procedures** implemented in `synthpop` (for example through the `sdc()` function), which can identify potential disclosure risks. 
 Signalled problems can provide useful feedback for revisiting and improving the synthesis models.
 As in any data analysis pipeline, mistakes can occur, so a **critical review of the entire process is essential**. 
